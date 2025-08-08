@@ -9,16 +9,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
-    - name: Remove iptables
-      run: sudo apt remove -y iptables
-    - name: Install libnftables-dev
-      run: sudo scripts/ci/apt-install libnftables-dev
-    - name: chmod 755 /home/runner
+      - uses: actions/checkout@v4
+      - name: Remove iptables
+        run: sudo apt remove -y iptables
+      - name: Install libnftables-dev
+        run: sudo scripts/ci/apt-install libnftables-dev
+      - name: chmod 755 /home/runner
       # CRIU's tests are sometimes running as some random user and need
       # to be able to access the test files.
-      run: sudo chmod 755 /home/runner
-    - name: Build with nftables network locking backend
-      run: sudo make -C scripts/ci local COMPILE_FLAGS="NETWORK_LOCK_DEFAULT=NETWORK_LOCK_NFTABLES"
+        run: sudo chmod 755 /home/runner
+      - name: Build with nftables network locking backend
+        run: sudo make -C scripts/ci local 
+          COMPILE_FLAGS="NETWORK_LOCK_DEFAULT=NETWORK_LOCK_NFTABLES"

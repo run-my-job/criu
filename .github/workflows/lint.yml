@@ -9,32 +9,33 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     container:
       image: registry.fedoraproject.org/fedora:latest
     steps:
-    - name: Install tools
-      run: sudo dnf -y install git make ruff xz clang-tools-extra which codespell git-clang-format ShellCheck
+      - name: Install tools
+        run: sudo dnf -y install git make ruff xz clang-tools-extra which 
+          codespell git-clang-format ShellCheck
 
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set git safe directory
+      - name: Set git safe directory
       # https://github.com/actions/checkout/issues/760
-      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
-    - name: Run make lint
-      run: make lint
+      - name: Run make lint
+        run: make lint
 
-    - name: Run make indent
-      continue-on-error: true
-      run: |
-        if [ -z "${{github.base_ref}}" ]; then
-          git fetch --deepen=1
-          make indent
-        else
-          git fetch origin ${{github.base_ref}}
-          make indent BASE=origin/${{github.base_ref}}
-        fi
-    - name: Raise in-line make indent warnings
-      run: |
-        git diff | ./scripts/github-indent-warnings.py
+      - name: Run make indent
+        continue-on-error: true
+        run: |
+          if [ -z "${{github.base_ref}}" ]; then
+            git fetch --deepen=1
+            make indent
+          else
+            git fetch origin ${{github.base_ref}}
+            make indent BASE=origin/${{github.base_ref}}
+          fi
+      - name: Raise in-line make indent warnings
+        run: |
+          git diff | ./scripts/github-indent-warnings.py

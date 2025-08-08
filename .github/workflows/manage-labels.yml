@@ -4,7 +4,7 @@ jobs:
   remove-labels-on-comments:
     name: Remove labels on comments
     if: github.event_name == 'issue_comment'
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: mondeja/remove-labels-gh-action@v1
         with:

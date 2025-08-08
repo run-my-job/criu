@@ -1,14 +1,6 @@
 name: "CodeQL"
 
-on:
-  push:
-    branches: [ "criu-dev", "master" ]
-  pull_request:
-    branches: [ "criu-dev" ]
-  schedule:
-    - cron: "11 6 * * 3"
-
-# Cancel any preceding run on the pull request.
+on: push
 concurrency:
   group: codeql-test-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/criu-dev' }}
@@ -16,7 +8,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       actions: read
       contents: read
@@ -25,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [ python, cpp ]
+        language: [python, cpp]
 
     steps:
       - name: Checkout

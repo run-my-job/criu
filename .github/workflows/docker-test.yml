@@ -9,11 +9,11 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         os: [ubuntu-22.04]
     steps:
-    - uses: actions/checkout@v4
-    - name: Run Docker Test (${{ matrix.os }})
-      run: sudo make -C scripts/ci docker-test
+      - uses: actions/checkout@v4
+      - name: Run Docker Test (${{ matrix.os }})
+        run: sudo make -C scripts/ci docker-test
